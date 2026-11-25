@@ -207,7 +207,7 @@ I connect life-cycle assessment and ecological modeling with computer architectu
 
 <h2 id="service"><span class="anchor" id="-academic-services" aria-hidden="true"></span>Academic service</h2>
 
-- Reviewer of IEEE TPAMI, IEEE TII, ACM TOMPECS
+- Reviewer of IEEE TPAMI, IEEE TII, ACM TOMPECS, IEEE Computer Journal, IEEE TUSUC, Nature Climate Change
 - External Reviewer of IEEE TNSE, IEEE TNSM, AAAI 2022, ICDM 2023
 
 <h2 id="beyond-research"><span class="anchor" id="-hobbies" aria-hidden="true"></span>Beyond research</h2>
