@@ -1,74 +1,28 @@
+# sthowling.github.io
 
-<h1 align="center">
-AcadHomepage
-</h1>
+Personal homepage of Tianyao Shi. It's plain HTML, CSS and a little JavaScript, with no build step and no Jekyll. GitHub Pages serves the files as they are, and `.nojekyll` tells it not to run Jekyll.
 
-<div align="center">
+## Files
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+- `index.html`: all page content. Edit it directly to add news, papers or honors. The icons at the top of `<body>` are an inline SVG sprite.
+- `assets/site.css`: styles. Colours and fonts are set at the top.
+- `assets/meter.js`: the live estimate of what a visit costs. Electricity comes from data transferred (Sustainable Web Design Model v4) and the whole device's power while the page is visible (20 W for a laptop or desktop, 1.5 W for a phone or tablet). Carbon, water and biodiversity follow the operational model of [BIRDS](https://github.com/TianyaoShi/BIRDS): the per-kWh grid intensities of Table 1 (California, United Kingdom, France, Norway) and ReCiPe 2016 factors at 100 years (Table 4).
+- `assets/fonts/`: self-hosted font subsets (see the README there).
+- `icons/tianyao-shi-photo/web/`: favicons and web manifest made from the portrait with the icon-creator plugin, linked from the `<head>` of `index.html` and `404.html`.
+- `images/`, `pdf/`: portrait (`android-chrome-512x512.png` is the original and the link-preview image; `portrait-360.webp` is shown on the page), certificates, CV.
+- `404.html`: sends the old `/about/` addresses to the homepage.
+- `google_scholar_crawler/`: optional citation crawler used by the GitHub Action. The page doesn't use it.
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+Dimension, pathway, mail and arrow icons are Material Design Icons (Apache 2.0), taken through the figkit icon library; the Google Scholar, GitHub and LinkedIn marks are from Simple Icons (CC0).
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+## Preview locally
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+```sh
+python -m http.server 8000
+```
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+Then open http://localhost:8000. The meter only counts transferred bytes when the page is served over HTTP, so opening `index.html` directly shows time-based estimates only.
 
-## Quick Start
+## Adding a paper
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
-
-## Debug Locally
-
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bundle install` to install the dependencies from `Gemfile.lock`.
-1. In PowerShell, run `bundle exec jekyll serve --livereload --host 127.0.0.1` to start the preview server. Alternatively, run `bash run_server.sh` from a Bash shell.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. Press `Ctrl+C` in the server terminal to stop the preview. To check the site without starting a server, run `bundle exec jekyll build`.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
-
-# Acknowledges
-
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+Copy an `<li>` inside `<ol class="pubs">` and change the venue, title, authors and links. If the paper measures energy, carbon, water or biodiversity, also add a row to the research map (`<div class="map">`), marking the dimensions it covers with `class="cell on" data-dim="…"`.

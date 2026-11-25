@@ -1,9 +1,0 @@
-main:
-  - title: "About"
-    url: "/#about-me"
-  - title: "Research"
-    url: "/#research"
-  - title: "Publications"
-    url: "/#publications"
-  - title: "CV"
-    url: "/pdf/Resume_TianyaoShi_2602.pdf"
